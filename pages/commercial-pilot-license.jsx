@@ -16,7 +16,7 @@ const articleSchema = {
     mainEntityOfPage: { '@id': `${canonicalUrl}#webpage` },
     author: { '@id': `${ACADEMY.url}/#organization` },
     publisher: { '@id': `${ACADEMY.url}/#organization` },
-    dateModified: '2026-09-29',
+    dateModified: '2026-12-01',
     inLanguage: 'en-IN',
     image: { '@type': 'ImageObject', url: `${ACADEMY.url}/Logo.webp` },
 };
@@ -55,8 +55,8 @@ const linkClass = 'font-semibold text-av-blue underline decoration-av-orange und
 export default function CommercialPilotLicense() {
     return (
         <Layout
-            title="Commercial Pilot Licence (CPL) Pathway in India | We One Aviation"
-            description="Understand Indian CPL eligibility, DGCA written-paper preparation, required flight experience, and We One Aviation’s Dwarka classroom, online batches, and partner-arranged flight training."
+            title="Commercial Pilot Licence Pathway in India | We One Aviation"
+            description="Understand CPL eligibility, DGCA papers, flight experience, and medical steps in India. We teach ground subjects; partner schools handle flight training."
         >
             <StructuredData data={[articleSchema, generateFAQSchema(faqItems)]} />
 
@@ -100,7 +100,10 @@ export default function CommercialPilotLicense() {
                     <p className={paragraphClass}>
                         We One Aviation teaches DGCA ground subjects and arranges flight training with partner flying schools. The academy does not own aircraft or operate a flying school. Confirm a school’s current DGCA status, terms, schedule, and charges directly before enrolling.
                     </p>
-                    <Link href="/dgca-ground-classes" className={linkClass}>See DGCA ground-class details</Link>
+                    <div className="flex flex-wrap gap-4">
+                        <Link href="/dgca-ground-classes" className={linkClass}>See DGCA ground-class details</Link>
+                        <Link href="/commercial-pilot-license-eligibility" className={linkClass}>Review CPL eligibility requirements</Link>
+                    </div>
                 </section>
 
                 <section>
@@ -125,6 +128,10 @@ export default function CommercialPilotLicense() {
                     <p className={paragraphClass}>
                         DGCA’s examination charges are separate from training-provider fees. For current official examination information, use the{' '}
                         <a href="https://pariksha.dgca.gov.in" className={linkClass} target="_blank" rel="noreferrer">DGCA Pariksha portal</a>.
+                    </p>
+                    <p className={paragraphClass}>
+                        For a sourced breakdown of published cost items and quotation questions, see the{' '}
+                        <Link href="/cost-transparency" className={linkClass}>pilot-training cost transparency guide</Link>.
                     </p>
                 </section>
 

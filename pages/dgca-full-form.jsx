@@ -270,12 +270,14 @@ const relatedPages = [
     { label: 'Commercial Pilot License', href: '/commercial-pilot-license' },
     { label: 'DGCA Ground Classes', href: '/dgca-ground-classes' },
     { label: 'CPL Eligibility', href: '/commercial-pilot-license-eligibility' },
-    { label: 'CPL Syllabus', href: '/commercial-pilot-license-syllabus' },
+    { label: 'DGCA Exam Syllabus and Study Material', href: '/commercial-pilot-license-syllabus' },
+    { label: 'DGCA Computer Number', href: '/dgca-computer-number' },
+    { label: 'DGCA Pariksha: Papers, Fees and Dates', href: '/dgca-pariksha' },
     { label: 'How to Become a Pilot After 12th', href: '/how-to-become-a-pilot-after-12th' },
     { label: 'Pilot Training in India', href: '/pilot-training-in-india' },
     { label: 'RTR Full Form', href: '/rtr-full-form-meaning-importance-and-complete-guide' },
     { label: 'PPL Full Form', href: '/ppl-full-form' },
-    { label: 'CPL Full Form', href: '/cpl-full-form' },
+    { label: 'CPL Full Form', href: '/full-form-of-cpl-commercial-pilot-license' },
 ];
 
 // ─── Small reusable bits ──────────────────────────────────────────────────────

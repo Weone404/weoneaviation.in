@@ -774,6 +774,7 @@ export default function DGCAComputerNumber() {
                                 <h4 className="font-montserrat font-bold text-av-blue mb-3 text-sm">Next steps</h4>
                                 <ul className="space-y-2 text-sm">
                                     <li><Link href="/dgca-pariksha" className={A}>DGCA Pariksha: papers, fees and dates</Link></li>
+                                    <li><Link href="/commercial-pilot-license-syllabus" className={A}>DGCA exam syllabus and study material</Link></li>
                                     <li><Link href="/egca-login" className={A}>eGCA registration and login</Link></li>
                                     <li><Link href="/dgca-ground-classes" className={A}>DGCA ground classes</Link></li>
                                     <li><Link href="/commercial-pilot-license" className={A}>Commercial Pilot Licence (CPL)</Link></li>

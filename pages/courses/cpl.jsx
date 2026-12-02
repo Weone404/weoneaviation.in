@@ -8,37 +8,28 @@ import Breadcrumb from '../../components/Breadcrumb';
 import QuickAnswer from '../../components/QuickAnswer';
 import SummaryBox from '../../components/SummaryBox';
 import PeopleAlsoAsk from '../../components/PeopleAlsoAsk';
+import { ACADEMY, CPL_HOURS, DGCA_PAPERS, EDUCATION, LICENCES, MEDICAL, RTR, papersSummary } from '../../lib/facts';
 
 const heroSlides = [
-    { id: 1, image: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1920&q=80', tag: 'Most Popular Course', title: 'Commercial Pilot', highlight: 'License (CPL)', sub: 'Fly for airlines – India\'s most comprehensive CPL training program' },
+    { id: 1, image: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1920&q=80', tag: 'DGCA ground preparation', title: 'Commercial Pilot', highlight: 'Licence (CPL)', sub: 'Ground classes in Dwarka and online; flight training takes place at a selected partner flying school.' },
 ];
 
 const syllabus = [
-    { phase: 'Phase 1: Ground School', duration: 'Varies by batch schedule', topics: ['Air Navigation', 'Meteorology', 'Air Regulations', 'Technical General', 'RTR (Radio Telephony)', 'Aviation Medicine'] },
-    { phase: 'Phase 2: PPL Training', duration: 'Varies by flying-school schedule', topics: ['Solo flights', 'Cross-country flying', 'Night flying', 'Basic instrument flying', 'Emergency procedures', 'PPL skill test'] },
-    { phase: 'Phase 3: CPL Flying', duration: 'Varies by flying-school schedule', topics: ['Instrument Rating (IR)', 'Multi-engine rating', 'Advanced navigation', 'CPL skill test', 'Type rating prep', 'Airline interview prep'] },
+    { phase: 'DGCA written-paper preparation', duration: 'Varies by class schedule', topics: [...DGCA_PAPERS, `${RTR.name} preparation (examined separately)`] },
+    { phase: 'Flight training at the selected flying school', duration: 'Varies by flying-school schedule', topics: ['Dual instruction', 'Solo flying', 'Cross-country flying', 'Instrument time', 'Night flying', 'CPL skill test'] },
 ];
 
 const eligibility = [
-    { label: 'Age', desc: 'Candidate Must Be Atleast 18 Years For Getting Commercial Pilot License.' },
-    { label: 'Education', desc: 'The qualifications to become a pilot include passing 12th grade with Mathematics and Physics.' },
-    { label: 'DGCA medical', desc: 'The qualification of becoming a pilot requires the candidate to have no physical issues and to qualify for DGCA-mandated medical fitness assessments.' },
-    { label: 'Total Flight Hours', desc: 'Candidate must have completed a minimum of 200 hours of flight time by DGCA.' },
-    { label: 'Pilot-in-Command (PIC) Hours', desc: 'This should include 100 hours of flight time as Pilot-in-Command (PIC).' },
-    { label: 'Instrument Flying Training', desc: 'At least 10 hours of instruction in flying with instruments is required.' },
-    { label: 'Simulator Training', desc: '5 hours of training on a flight sim must be done.' },
-    { label: 'Nationality & Language Proficiency', desc: 'The qualification required to become a pilot includes holding Indian citizenship or being an OCI. Candidates must also demonstrate proficiency in English, both written and verbal.' },
-    { label: 'Background Check', desc: 'Candidates applying for commercial pilot training must have no history of crime.' },
+    { label: 'Minimum age', desc: `${LICENCES.find((licence) => licence.code === 'CPL').minAge} years on the date of the CPL application.` },
+    { label: 'Education', desc: EDUCATION.requirement },
+    { label: 'Medical', desc: `${MEDICAL.short}; consult the current DGCA medical requirements and an approved examiner.` },
+    { label: 'Written examinations', desc: `${papersSummary()}. ${RTR.note}` },
+    { label: 'Flight experience', desc: `${CPL_HOURS.total} hours as pilot of an aeroplane within the five years before applying, including the prescribed components.` },
 ];
 
 const medicalChecks = [
-    { icon: '👁️', title: 'Vision Test', desc: 'Checks distant and near vision (should be 6/6 with or without correction). Color blindness test using the Ishihara test.' },
-    { icon: '🎧', title: 'Hearing Test', desc: 'Assesses hearing ability using Pure Tone Audiometry (PTA).' },
-    { icon: '❤️', title: 'Cardiovascular Examination', desc: 'ECG (Electrocardiogram) to check heart function. Blood pressure monitoring.' },
-    { icon: '🧠', title: 'Neurological Examination', desc: 'Evaluates reflexes, balance, and coordination. MRI or CT scan if necessary.' },
-    { icon: '🩺', title: 'General Physical Check-up', desc: 'Height, weight, and BMI assessment. Examination of lungs, liver, kidney, and other essential organs.' },
-    { icon: '🩸', title: 'Blood & Urine Tests', desc: 'Checks for diabetes, cholesterol, liver/kidney function, and infections.' },
-    { icon: '🧠', title: 'Psychological & Mental Health Assessment', desc: 'Evaluates stress management and mental well-being.' },
+    { icon: '🩺', title: 'DGCA medical fitness', desc: `${MEDICAL.clause}. An approved medical examiner determines whether an applicant meets the current standard.` },
+    { icon: '📋', title: 'Check the current process', desc: 'Medical categories, examination steps, and centre availability are set by DGCA and can change. Review the current guidance before booking.' },
 ];
 
 const feeTable = [
@@ -54,15 +45,15 @@ const feeTable = [
 ];
 
 const howToGet = [
-    { title: 'Choose a Right Ground Classes', desc: 'Pick your ground school first. The DGCA papers gate everything that follows, and a school teaching to the current syllabus saves you a full exam cycle. We run these classes in Dwarka, New Delhi, and stay with students through each attempt.' },
-    { title: 'Prepare For Dgca Exam', desc: 'Then sit the papers. You prepare Air Navigation, Aviation Meteorology, Air Regulations, Technical General and Technical Specific, and you clear RTR (A) separately under the Radio Telephone Operator (Restricted) Certificate and Licence Rules, 2025.' },
-    { title: 'Join Flight Training Academy', desc: 'Then fly. You join a flying school in India or abroad and build the 200 hours Section J requires, including the 100 hours as pilot-in-command that sit inside that total.' },
+    { title: 'Choose ground-subject preparation', desc: `Check that classes cover the current DGCA papers: ${papersSummary()}. We One Aviation holds classroom batches in Dwarka and offers online batches outside Delhi.` },
+    { title: 'Prepare for the examinations', desc: `DGCA sets and assesses the written papers. ${RTR.note} No coaching provider can guarantee an examination result.` },
+    { title: 'Complete flight training separately', desc: `Select a flying training organisation and confirm its approval status, facilities, schedule, and written charges. CPL applicants must meet the ${CPL_HOURS.total}-hour requirement and its prescribed components.` },
 ];
 
 const prepTips = [
-    'Attend ground classes regularly and use DGCA study materials (e.g., books by authors like R.K. Bali or Oxford Aviation Academy manuals).',
-    'Practice with past question papers and mock tests.',
-    'Focus on understanding concepts rather than rote memorization, as questions can be application-based.',
+    'Use the current DGCA syllabus and the study material DGCA publishes for the relevant examinations.',
+    'Treat RTR (A) as a separate examination from the DGCA written papers.',
+    'Confirm current exam bookings, fees, and rules on the official DGCA Pariksha portal.',
 ];
 
 /*
@@ -89,10 +80,7 @@ const salaryData = [
 ];
 
 const perks = [
-    'Free or cheap flights for themselves and their families.',
-    'Health insurance and retirement plans.',
-    'Hotel stays and travel allowances when they fly to other places.',
-    'A fancy uniform and a job that feels adventurous!',
+    'Employment benefits vary by operator, role, roster, and contract. Confirm pay, allowances, insurance, travel benefits, and any training bond in the written offer.',
 ];
 
 const careerOptions = [
@@ -183,23 +171,23 @@ const peopleAlsoAsk = [
     },
 ];
 
-const LAST_UPDATED = 'August 19, 2026';
-const LAST_UPDATED_ISO = '2026-08-19';
+const LAST_UPDATED = 'October 31, 2026';
+const LAST_UPDATED_ISO = '2026-10-31';
 
 const cplCourseSchema = {
     '@context': 'https://schema.org',
     '@type': 'Course',
-    name: 'Commercial Pilot Licence (CPL) Training',
-    description: 'CPL (Aeroplanes) training and DGCA ground classes. Statutory requirements under Schedule II, Section J of the Aircraft Rules, 1937.',
+    name: 'DGCA CPL Ground Preparation',
+    description: 'Preparation for DGCA CPL written papers in Dwarka and online. Flight training is arranged with partner flying schools; We One Aviation does not operate a flying school or issue licences.',
     inLanguage: 'en-IN',
     dateModified: LAST_UPDATED_ISO,
     url: 'https://weoneaviation.in/courses/cpl',
-    provider: { '@type': 'EducationalOrganization', name: 'We One Aviation Academy', url: 'https://weoneaviation.in' },
+    provider: { '@type': 'EducationalOrganization', name: ACADEMY.name, url: ACADEMY.url },
 };
 
 export default function CPL() {
     return (
-        <Layout title="CPL Training in India: Eligibility, 200 Hours, Fees | We One Aviation" description="Commercial Pilot Licence requirements in India under the Aircraft Rules, 1937: minimum age 18, 10+2 with Physics and Maths, 200 hours of flight time, DGCA papers and RTR (A). Ground classes in Dwarka, New Delhi.">
+        <Layout title="CPL Ground Classes in India | We One Aviation" description="Review CPL eligibility, DGCA papers, and flight requirements. We teach ground subjects in Dwarka and online; partner schools handle flight training.">
             <StructuredData data={cplCourseSchema} />
             <HeroSlider customSlides={heroSlides} asH1={false} />
 
@@ -211,7 +199,7 @@ export default function CPL() {
                             <Breadcrumb />
                             <div className="section-tag">CPL Program</div>
                             <h1 className="font-montserrat text-3xl font-bold text-av-blue mb-4 underline-orange">
-                                Commercial Pilot License (CPL) Training in India
+                                CPL Ground Classes and Training Pathway in India
                             </h1>
 
                             {/*
@@ -458,7 +446,12 @@ export default function CPL() {
                                     </tfoot>
                                 </table>
                             </div>
-                            <p className="text-gray-400 text-xs mb-10">No fixed total is asserted on this page.</p>
+                            <p className="text-gray-400 text-xs mb-3">No fixed total is asserted on this page.</p>
+                            <p className="text-gray-600 text-sm leading-relaxed mb-10">
+                                Compare quote inclusions and exclusions with the{' '}
+                                <Link href="/cost-transparency" className="text-av-blue font-semibold underline hover:text-av-orange">pilot-training cost transparency guide</Link>;
+                                it is not a We One Aviation or flying-school quotation.
+                            </p>
 
                             {/* We One CTA */}
                             <div className="bg-av-blue rounded-2xl p-8 text-center mb-10">

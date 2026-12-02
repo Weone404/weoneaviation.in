@@ -544,6 +544,7 @@ export default function CPLEligibility() {
                                     <li><Link href="/dgca-class-2-class-1-medical" className={A}>Class 1 and Class 2 medical</Link></li>
                                     <li><Link href="/dgca-computer-number" className={A}>DGCA computer number</Link></li>
                                     <li><Link href="/commercial-pilot-license-syllabus" className={A}>Syllabus and study material</Link></li>
+                                    <li><Link href="/commercial-pilot-license" className={A}>CPL pathway and course scope</Link></li>
                                     <li><Link href="/dgca-pariksha" className={A}>Papers, fees and dates</Link></li>
                                     <li><Link href="/egca-login" className={A}>eGCA and the licence application</Link></li>
                                     <li><Link href="/student-pilot-license-spl" className={A}>Student Pilot Licence</Link></li>

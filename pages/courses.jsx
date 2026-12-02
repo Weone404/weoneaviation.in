@@ -2,6 +2,7 @@ import Layout from '../components/Layout';
 import HeroSlider from '../components/HeroSlider';
 import ScrollReveal from '../components/ScrollReveal';
 import Link from 'next/link';
+import { CPL_HOURS } from '../lib/facts';
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 
@@ -12,7 +13,7 @@ const heroSlides = [
         tag: 'We One Aviation Academy',
         title: 'Pilot Training',
         highlight: 'Courses & Programs',
-        sub: 'DGCA Ground Classes, CPL, PPL & International Flight Training — everything you need to fly professionally.',
+        sub: 'DGCA ground classes, CPL and PPL pathway guidance, plus resources for comparing partner flying-school options.',
     },
 ];
 
@@ -30,15 +31,14 @@ const courses = [
         title: 'Commercial Pilot License (CPL)',
         subtitle: 'Fly for airlines professionally',
         duration: 'Varies by student progress and flying-school schedule',
-        hours: '200 hours',
-        eligibility: '10+2 PCM',
+        hours: `${CPL_HOURS.total}-hour total for the CPL licence`,
+        eligibility: 'See current CPL eligibility rules',
         fee: 'Request current written quotes from the academy and flying school',
         authority: 'DGCA India',
         highlights: [
-            'Ground school + simulator + flight training',
-            'DGCA exam preparation included',
+            'DGCA ground-subject teaching and exam preparation',
+            'Partner-school flight training is arranged and quoted separately',
             'Airline interview preparation and career guidance',
-            'Flight training is arranged through partner flying schools; confirm current options',
         ],
         href: '/commercial-pilot-license',
         ctaLabel: 'Explore CPL Course →',
@@ -49,21 +49,20 @@ const courses = [
         tag: 'Beginner Friendly',
         tagColor: 'bg-green-500',
         icon: '🛩️',
-        title: 'Private Pilot License (PPL)',
-        subtitle: 'Your first step into the skies',
-        duration: 'Confirm the current batch schedule',
-        hours: '40–50 hours',
-        eligibility: '10+2 (any stream)',
+        title: 'Private Pilot Licence (PPL) Guide',
+        subtitle: 'Understand the licence and compare provider options',
+        duration: 'Confirm the selected school’s current schedule',
+        hours: 'Confirm DGCA requirements and the school’s plan',
+        eligibility: 'Check current DGCA PPL requirements',
         fee: 'Request a current written quote from the relevant provider',
         authority: 'DGCA India',
         highlights: [
-            'Solo & cross-country flights',
-            'Night flying & instrument basics',
-            'Foundation for CPL upgrade',
-            'Flexible full-time & weekend batches',
+            'Understand the PPL licensing and training pathway',
+            'Flight training is completed with a selected flying school',
+            'Confirm current facilities, schedule and terms directly',
         ],
         href: '/ppl-full-form',
-        ctaLabel: 'Explore PPL Course →',
+        ctaLabel: 'Explore PPL Guide →',
         bg: 'from-slate-700 to-slate-900',
     },
     {
@@ -74,8 +73,8 @@ const courses = [
         title: 'DGCA Ground Classes',
         subtitle: 'Crack DGCA exams with expert guidance',
         duration: 'Confirm the current batch schedule',
-        hours: '500+ hours',
-        eligibility: '10+2 PCM',
+        hours: 'Not applicable; ground-class schedule varies',
+        eligibility: 'Confirm course-entry terms with the academy',
         fee: 'Contact the academy for current fees and availability',
         authority: 'DGCA India',
         highlights: [
@@ -96,18 +95,18 @@ const courses = [
         title: 'USA Flight-Training Guide',
         subtitle: 'Review the flying-school route and verify current provider details',
         duration: 'Varies by selected flying school',
-        hours: '250+ hours',
-        eligibility: '10+2 PCM + Passport',
+        hours: 'Confirm current requirements with the regulator and school',
+        eligibility: 'Confirm local rules, school terms and visa requirements',
         fee: 'Request a current written quote from the selected flying school',
         authority: 'FAA (USA)',
         highlights: [
-            'FAA PPL & CPL certification',
-            'World-class training infrastructure',
-            'Convert FAA license to DGCA on return',
-            'Confirm visa requirements and provider terms independently',
+            'Review the FAA PPL and CPL licensing route',
+            'Compare current facilities and training terms with schools',
+            'Check applicable DGCA licence-conversion requirements',
+            'Confirm visa requirements independently',
         ],
         href: '/flying-school/usa',
-        ctaLabel: 'Explore USA Training →',
+        ctaLabel: 'Explore USA Guide →',
         bg: 'from-red-800 to-red-950',
     },
     {
@@ -118,8 +117,8 @@ const courses = [
         title: 'South Africa Flight-Training Guide',
         subtitle: 'Review the flying-school route and verify current provider details',
         duration: 'Varies by selected flying school',
-        hours: '200+ hours',
-        eligibility: '10+2 PCM + Passport',
+        hours: 'Confirm current requirements with the regulator and school',
+        eligibility: 'Confirm local rules, school terms and visa requirements',
         fee: 'Request a current written quote from the selected flying school',
         authority: 'SACAA',
         highlights: [
@@ -129,7 +128,7 @@ const courses = [
             'Check applicable DGCA conversion requirements',
         ],
         href: '/flying-school/south-africa',
-        ctaLabel: 'Explore South Africa Training →',
+        ctaLabel: 'Explore South Africa Guide →',
         bg: 'from-yellow-700 to-yellow-900',
     },
     {
@@ -140,7 +139,7 @@ const courses = [
         title: 'Written Offer Terms',
         subtitle: 'Ask for any current written terms before enrolling',
         duration: 'Varies',
-        hours: 'All programs',
+        hours: 'Not applicable',
         eligibility: 'Current provider terms apply',
         fee: 'Confirm current written pricing and conditions',
         authority: 'Provider-specific',
@@ -175,14 +174,14 @@ const syllabus = [
 ];
 
 const eligibilityList = [
-    { label: 'Age', desc: 'Minimum 17 years for PPL; 18 years for CPL.' },
-    { label: 'Education', desc: '10+2 with Physics and Mathematics (PCM). Minimum 50% marks.' },
-    { label: 'DGCA medical', desc: 'Candidate must clear the DGCA-mandated medical fitness assessment.' },
-    { label: 'Total Flight Hours', desc: 'Minimum 200 hours of flight time required for CPL (DGCA mandate).' },
-    { label: 'PIC Hours', desc: '100 hours as Pilot-in-Command (PIC) for CPL eligibility.' },
-    { label: 'Instrument Flying', desc: 'At least 10 hours of instrument flying instruction required.' },
-    { label: 'Language Proficiency', desc: 'English proficiency (written and verbal) is mandatory.' },
-    { label: 'Nationality', desc: 'Indian citizen or OCI holder required for DGCA licensing.' },
+    { label: 'Age', desc: 'Confirm the current minimum age for the licence you plan to pursue.' },
+    { label: 'Education', desc: 'Check accepted subjects, documents and any applicable alternate routes in current DGCA guidance.' },
+    { label: 'Medical', desc: 'Review the medical category and assessment process for the intended licence.' },
+    { label: 'Written examinations', desc: 'Verify the applicable papers and current examination rules before booking.' },
+    { label: 'Flying experience', desc: 'Confirm required experience and its component breakdown against current DGCA rules.' },
+    { label: 'Language proficiency', desc: 'Review current language requirements and the applicable assessment process.' },
+    { label: 'Personal eligibility', desc: 'Confirm applicable personal eligibility and supporting records with DGCA.' },
+    { label: 'Academy admission', desc: 'Confirm course-specific entry terms, schedule and provider responsibilities directly.' },
 ];
 
 const salaryData = [
@@ -223,17 +222,19 @@ const careerOptions = [
 export default function CoursesPage() {
     return (
         <Layout
-            title="Pilot Training Courses – CPL, PPL, DGCA Ground Classes & International Flying | We One Aviation"
-            description="Explore all pilot training courses at We One Aviation Academy – DGCA CPL, PPL, ground classes, and international flight training in USA & South Africa."
+            title="Pilot Training Courses: CPL, PPL & DGCA | We One Aviation"
+            description="Explore We One Aviation's DGCA ground classes, CPL and PPL pathways, and flying-school guides. Confirm each provider's scope and current fees directly."
         >
             <HeroSlider customSlides={heroSlides} asH1={false} />
 
             <section className="bg-white py-4 px-4">
                 <div className="max-w-7xl mx-auto text-sm text-gray-600">
-                    Looking for a local training hub? Compare{' '}
-                    <Link href="/pilot-training-in-india" className="text-av-blue hover:text-av-orange underline">pilot training in Mumbai</Link>,{' '}
-                    <Link href="/pilot-training-in-india" className="text-av-blue hover:text-av-orange underline">pilot training in Bangalore</Link>, and{' '}
-                    <Link href="/pilot-training-in-india" className="text-av-blue hover:text-av-orange underline">pilot training in Chhattisgarh</Link> for location-specific advice and schedules.
+                    For a national pathway overview, read our{' '}
+                    <Link href="/pilot-training-in-india" className="text-av-blue hover:text-av-orange underline">pilot training in India guide</Link>;
+                    for Delhi-area guidance, see{' '}
+                    <Link href="/pilot-training-in-delhi" className="text-av-blue hover:text-av-orange underline">pilot training in Delhi</Link>.
+                    For sourced cost components and questions to ask providers, visit our{' '}
+                    <Link href="/cost-transparency" className="text-av-blue hover:text-av-orange underline">cost transparency guide</Link>.
                 </div>
             </section>
 
@@ -269,7 +270,7 @@ export default function CoursesPage() {
                             All Pilot Training <span className="text-av-orange">Courses</span>
                         </h2>
                         <p className="text-gray-500 mt-3 max-w-2xl mx-auto text-sm leading-relaxed">
-                            From ground classes to the cockpit — we offer complete pilot training solutions for every stage of your aviation journey.
+                            The cards distinguish ground preparation, licence pathways and flying-school options. Confirm each provider's current approval, course scope, schedule and written quote.
                         </p>
                     </ScrollReveal>
 
@@ -293,7 +294,7 @@ export default function CoursesPage() {
                                             { label: 'Duration', val: course.duration },
                                             { label: 'Flight Hours', val: course.hours },
                                             { label: 'Eligibility', val: course.eligibility },
-                                            { label: 'Est. Fee', val: course.fee },
+                                            { label: 'Fee guidance', val: course.fee },
                                         ].map((fact) => (
                                             <div key={fact.label} className="px-4 py-3 border-r border-b border-gray-100 last:border-r-0">
                                                 <div className="text-xs text-gray-400 uppercase tracking-wider">{fact.label}</div>
@@ -304,7 +305,7 @@ export default function CoursesPage() {
 
                                     {/* Highlights */}
                                     <div className="px-5 py-4 flex-grow">
-                                        <p className="text-xs font-semibold text-av-blue mb-2">What's Included:</p>
+                                        <p className="text-xs font-semibold text-av-blue mb-2">Key details:</p>
                                         <ul className="space-y-1.5">
                                             {course.highlights.map((h, j) => (
                                                 <li key={j} className="flex items-start gap-2 text-xs text-gray-500">
@@ -342,7 +343,7 @@ export default function CoursesPage() {
                             Commercial Pilot <span className="text-av-orange">Training Phases</span>
                         </h2>
                         <p className="text-gray-500 mt-3 max-w-2xl mx-auto text-sm">
-                            The CPL program is structured into 3 clear phases — from ground school to full CPL flying.
+                            A CPL pathway combines ground-subject preparation, flight training and licence checks. We One teaches ground subjects; partner flying schools deliver flight training under their own current terms.
                         </p>
                     </ScrollReveal>
 
@@ -377,7 +378,9 @@ export default function CoursesPage() {
                             Eligibility <span className="text-av-orange">Criteria</span>
                         </h2>
                         <p className="text-gray-500 mt-3 max-w-xl mx-auto text-sm">
-                            Here are the basic requirements to enroll in a pilot training program at We One Aviation.
+                            Licensing eligibility and academy course-entry terms are separate. Read our{' '}
+                            <Link href="/commercial-pilot-license-eligibility" className="text-av-blue underline hover:text-av-orange">CPL eligibility guide</Link>{' '}
+                            for the licensing sequence; confirm program-specific prerequisites directly with the academy and selected flying school.
                         </p>
                     </ScrollReveal>
 
@@ -406,7 +409,7 @@ export default function CoursesPage() {
                             Commercial Pilot <span className="text-av-orange">Salary in India</span>
                         </h2>
                         <p className="text-white/60 mt-3 max-w-xl mx-auto text-sm">
-                            Aviation is one of the highest-paying careers in India. Here's what you can expect at each level.
+                            Pilot pay depends on the employer, role, roster and contract. Compare current written offer terms directly; this page does not publish a verified national salary range.
                         </p>
                     </ScrollReveal>
 

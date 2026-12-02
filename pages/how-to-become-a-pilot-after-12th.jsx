@@ -1,6 +1,6 @@
 import Layout from '../components/Layout';
 import StructuredData from '../components/StructuredData';
-import { generateHowToSchema } from '../lib/schema';
+import { generateFAQSchema, generateHowToSchema } from '../lib/schema';
 import ScrollReveal from '../components/ScrollReveal';
 import Link from 'next/link';
 
@@ -34,8 +34,8 @@ const processSteps = [
         title: 'Join DGCA Ground Classes',
         desc: 'Ground school prepares students for DGCA theory examinations and builds the academic foundation required for professional flying.',
         note: 'Core subjects include:',
-        list: ['Air Regulations', 'Air Navigation', 'Aviation Meteorology', 'Technical General', 'Technical Specific', 'Flight Planning', 'Aviation Safety'],
-        footnote: 'Professional ground classes also include mock tests, revision sessions, and expert guidance to improve examination performance.',
+        list: ['Air Navigation', 'Aviation Meteorology', 'Air Regulations', 'Technical General', 'Technical Specific'],
+        footnote: 'RTR (A) is prepared and examined separately from the five DGCA written papers. Ask each provider which study materials, assessments, and revision support are included.',
     },
     {
         num: '5',
@@ -51,7 +51,7 @@ const processSteps = [
         desc: 'After completing the initial academic requirements, students enroll in a DGCA flying school to begin practical flight training.',
         note: 'During this phase, students learn:',
         list: ['Aircraft familiarization', 'Pre-flight inspections', 'Aircraft handling', 'Take-off procedures', 'Navigation flights', 'Instrument flying', 'Emergency procedures', 'Cross-country flying', 'Night flying', 'Radio communication'],
-        footnote: 'Flight training combines simulator sessions, instructor-led flights, and solo flying experience.',
+        footnote: 'The selected flying training organisation sets the aircraft, instructor availability, training schedule, and any simulator use. Confirm these details and the written terms directly with the school.',
     },
     {
         num: '7',
@@ -106,15 +106,10 @@ const careerList = [
 ];
 
 const offerList = [
-    'DGCA Ground Classes',
-    'Experienced Aviation Faculty',
-    'Updated Study Material',
-    'Mock Tests & Performance Analysis',
-    'Individual Mentorship',
-    'Career Counselling',
-    'Flexible Learning Options',
-    'Admission Guidance',
-    'End-to-End Pilot Career Support',
+    'DGCA ground-subject teaching',
+    'Classroom batches in Dwarka and online batches outside Delhi',
+    'Pilot career counselling',
+    'Flight training arranged with partner flying schools',
 ];
 
 const faqs = [
@@ -128,7 +123,7 @@ const faqs = [
     },
     {
         q: 'How long does it take to become a commercial pilot?',
-        a: 'Most students complete their training in approximately 18–24 months, depending on flying hours, examinations, and training progress.',
+        a: 'There is no single end-to-end duration. Examination progress, aircraft availability, weather, and the selected flying school all affect the timeline; confirm the schedule directly with the school.',
     },
     {
         q: 'Is NEET or JEE required to become a pilot?',
@@ -142,14 +137,14 @@ const faqs = [
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
-const LAST_UPDATED = 'August 19, 2026';
-const LAST_UPDATED_ISO = '2026-08-19';
+const LAST_UPDATED = 'October 31, 2026';
+const LAST_UPDATED_ISO = '2026-10-31';
 
 const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: 'How to become a pilot after Class 12 in India',
-    description: 'The route from Class 12 with Physics and Mathematics to a Commercial Pilot Licence: Student Pilot Licence at 16, DGCA written examinations, CPL at 18 with 200 hours of flight time.',
+    description: 'The route after Class 12: eligibility, DGCA examinations and medical requirements, flight training at a flying school, and the CPL experience requirements.',
     inLanguage: 'en-IN',
     dateModified: LAST_UPDATED_ISO,
     mainEntityOfPage: 'https://weoneaviation.in/how-to-become-a-pilot-after-12th',
@@ -167,12 +162,10 @@ const howToSchema = generateHowToSchema({
 export default function BecomeAPilotPage() {
     return (
         <Layout
-            title="How to Become a Pilot After 12th in India | Complete Guide 2026"
-            description="Learn how to become a pilot after 12th in India. Check eligibility, DGCA requirements, pilot training process, fees, duration, salary, and career opportunities with We One Aviation."
+            title="How to Become a Pilot After 12th | We One Aviation"
+            description="See the India route after Class 12: required subjects, DGCA medicals and exams, flight training, and CPL rules. We teach ground subjects in Dwarka and online."
         >
-            <StructuredData data={howToSchema} />
-
-            <StructuredData data={articleSchema} />
+            <StructuredData data={[howToSchema, articleSchema, generateFAQSchema(faqs)]} />
 
             {/* ── Hero Banner ── */}
             <div className="bg-gradient-to-br from-av-blue via-av-navy to-av-blue py-20 px-4 text-center">
@@ -189,7 +182,7 @@ export default function BecomeAPilotPage() {
 
                     <p className="text-gray-500 text-xs mb-8">{`Last updated: ${LAST_UPDATED}`}</p>
 
-                    <h2 className="font-montserrat text-xl font-bold text-av-blue mb-3">CPL eligibility under the Aircraft Rules, 1937</h2>
+                    <h2 className="font-montserrat text-xl font-bold text-av-blue mb-3">What does the Aircraft Rules, 1937 require for a CPL?</h2>
                     <p className="text-gray-600 text-sm leading-relaxed mb-4">
                         The requirements below are set by the Aircraft Rules, 1937 (continued in force by section 43(2) of the Bharatiya Vayuyan Adhiniyam, 2024), Schedule II, Section J. They apply to a Commercial Pilot&rsquo;s Licence (Aeroplanes) and hold wherever the training is done.
                     </p>
@@ -294,7 +287,7 @@ export default function BecomeAPilotPage() {
                         However, becoming a commercial pilot involves more than learning to fly. You must meet the eligibility requirements, clear DGCA examinations, complete medical assessments, undergo professional flight training, and obtain a Commercial Pilot Licence (CPL) issued by the Directorate General of Civil Aviation (DGCA).
                     </p>
                     <p className="text-white/60 max-w-3xl mx-auto text-sm leading-relaxed">
-                        This guide explains every step of becoming a pilot after 12th, including eligibility, training, costs, duration, salary, and career opportunities.
+                        This guide explains the DGCA eligibility and licensing route after Class 12. Training costs and completion time vary by provider; a licence does not guarantee employment.
                     </p>
                 </ScrollReveal>
             </div>
@@ -326,7 +319,7 @@ export default function BecomeAPilotPage() {
                     <ScrollReveal className="text-center mb-12">
                         <div className="section-tag">The Process</div>
                         <h2 className="font-montserrat text-3xl md:text-4xl font-bold text-av-blue">
-                            Step-by-Step Process to Become a <span className="text-av-orange">Pilot After 12th</span>
+                            What Are the Steps to Become a <span className="text-av-orange">Pilot After Class 12?</span>
                         </h2>
                     </ScrollReveal>
 
@@ -368,7 +361,7 @@ export default function BecomeAPilotPage() {
                     <ScrollReveal className="text-center mb-10">
                         <div className="section-tag">Eligibility</div>
                         <h2 className="font-montserrat text-3xl md:text-4xl font-bold text-av-blue">
-                            Eligibility to Become a <span className="text-av-orange">Pilot After 12th</span>
+                            What Eligibility Requirements Apply to <span className="text-av-orange">CPL Training?</span>
                         </h2>
                         <p className="text-gray-500 mt-3 max-w-2xl mx-auto text-sm">To begin your pilot journey, you should generally meet the following requirements:</p>
                     </ScrollReveal>
@@ -386,6 +379,12 @@ export default function BecomeAPilotPage() {
 
                     <ScrollReveal>
                         <p className="text-center text-gray-400 text-xs">Always verify the latest eligibility requirements with DGCA before starting your training.</p>
+                        <p className="text-center text-gray-500 text-sm mt-4">
+                            For related regulatory reading, see the{' '}
+                            <Link href="/student-pilot-license-spl" className="text-av-blue font-semibold hover:underline">Student Pilot Licence guide</Link>
+                            {' '}and the{' '}
+                            <Link href="/commercial-pilot-license-syllabus" className="text-av-blue font-semibold hover:underline">DGCA syllabus and study-material guide</Link>.
+                        </p>
                     </ScrollReveal>
                 </div>
             </section>
@@ -427,10 +426,7 @@ export default function BecomeAPilotPage() {
                             How Long Does It Take to Become a <span className="text-av-orange">Pilot After 12th?</span>
                         </h2>
                         <p className="text-gray-500 text-sm leading-relaxed mb-3">
-                            The time required depends on factors such as training schedule, weather conditions, examination completion, and flying hour availability.
-                        </p>
-                        <p className="text-gray-500 text-sm leading-relaxed">
-                            On average, students can complete the process in <strong className="text-av-blue">18 to 24 months</strong>, although timelines may vary depending on individual progress and training availability.
+                            No universal completion period is promised. Timing depends on the selected school’s schedule and aircraft availability, weather, exam progress, and individual training progress. Ask the school for a current estimate and the assumptions behind it.
                         </p>
                     </ScrollReveal>
                 </div>
@@ -442,13 +438,20 @@ export default function BecomeAPilotPage() {
                     <ScrollReveal>
                         <div className="section-tag">Training Cost</div>
                         <h2 className="font-montserrat text-3xl md:text-4xl font-bold text-av-blue mb-5">
-                            Cost of Becoming a <span className="text-av-orange">Pilot After 12th</span>
+                            What Factors Affect the Cost of <span className="text-av-orange">Pilot Training After Class 12?</span>
                         </h2>
                         <p className="text-gray-500 text-sm leading-relaxed mb-3">
                             The overall cost of pilot training depends on several factors, including the flying school, aircraft type, simulator training, accommodation, examination fees, and additional aviation requirements.
                         </p>
                         <p className="text-gray-500 text-sm leading-relaxed">
                             Prospective students should evaluate the quality of training, instructor experience, infrastructure, and career support when comparing pilot training programs.
+                        </p>
+                        <p className="text-gray-500 text-sm leading-relaxed mt-3">
+                            Compare what a training quote includes with the{' '}
+                            <Link href="/cost-transparency" className="text-av-blue font-semibold underline hover:text-av-orange">pilot-training cost transparency guide</Link>,
+                            and review the{' '}
+                            <Link href="/courses/cpl" className="text-av-blue font-semibold underline hover:text-av-orange">CPL ground-course scope</Link>
+                            separately from partner-school flight training.
                         </p>
                     </ScrollReveal>
                 </div>
@@ -460,7 +463,7 @@ export default function BecomeAPilotPage() {
                     <ScrollReveal className="text-center mb-12">
                         <div className="section-tag">Careers</div>
                         <h2 className="font-montserrat text-3xl md:text-4xl font-bold text-av-blue">
-                            Career Opportunities After <span className="text-av-orange">Becoming a Pilot</span>
+                            Which Careers May a <span className="text-av-orange">CPL Holder Pursue?</span>
                         </h2>
                         <p className="text-gray-500 mt-3 max-w-2xl mx-auto text-sm">After obtaining a Commercial Pilot Licence, pilots can pursue careers in:</p>
                     </ScrollReveal>
@@ -490,7 +493,7 @@ export default function BecomeAPilotPage() {
                             Why Choose <span className="text-av-orange">We One Aviation?</span>
                         </h2>
                         <p className="text-white/70 mt-3 max-w-3xl mx-auto text-sm leading-relaxed">
-                            At We One Aviation, we provide aspiring pilots with comprehensive guidance from the first step of their aviation journey. Our experienced faculty, structured DGCA ground training, personalized mentoring, and career-focused approach help students build a strong foundation for successful pilot training.
+                            We One Aviation teaches DGCA ground subjects from its Dwarka classroom and offers online batches to students outside Delhi. Flight training is arranged with partner flying schools and takes place at the selected school; the academy does not operate a flying school or guarantee a licence or job.
                         </p>
                     </ScrollReveal>
 

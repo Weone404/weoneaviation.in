@@ -20,23 +20,17 @@ import {
  * mapped monthly searches, answering "what does a commercial pilot earn" with
  * ₹1.5–3 lakh entry level, ₹6–10 lakh captain and per-country monthly bands
  * for the USA, Australia, the UAE and Singapore. None of it traced to
- * anything. Indian airlines do not publish pilot pay scales; the figures that
- * circulate online originate in each other, and repeating them would be
- * inventing a figure, which this site does not do.
+ * anything. The public sources reviewed did not establish a comparable
+ * India-wide pilot pay scale; repeating unattributed ranges would imply
+ * evidence this page cannot provide.
  *
- * WHY THE HONEST VERSION IS A BETTER PAGE, NOT A WORSE ONE. There is exactly
- * one thing about Indian airline pilot pay that is published, and it happens
- * to be the thing that shapes it: a large part of the pay is flying-hour
- * linked, and DGCA caps flying hours by regulation. CAR Section 7 Series 'J'
- * Part III sets 35 hours in 7 days, 100 in 28, 300 in 90 and 1,000 in 365. So
- * the hour-linked component has a hard, checkable ceiling. No competitor
- * salary page carries this, because they are all busy quoting each other's
- * numbers.
+ * The page therefore avoids estimating compensation and explains what a
+ * candidate can verify: published licensing and duty-time rules, and the
+ * terms that must be checked in an actual employer offer. Duty-time limits
+ * are safety rules; they do not establish how an airline structures pay.
  *
- * The page therefore answers the real question — "can I afford this, and what
- * will it give back" — with the side that IS knowable: the cost, which is
- * partly published, and the regulatory ceiling on flying. It says plainly that
- * we will not print an income figure, and why.
+ * The page answers what can be checked without inventing an income figure:
+ * licensing requirements, regulatory limits and published training costs.
  *
  * DO NOT ADD a rupee salary figure to this page without a primary source and
  * the date it was read. "Several sites say X" is not a source. The owner's
@@ -46,38 +40,39 @@ import {
  * applies to CABIN CREW. Part III is the flight crew one. See lib/facts.js.
  */
 
-const LAST_UPDATED = '15 September 2026';
-const LAST_UPDATED_ISO = '2026-09-15';
+const LAST_UPDATED = '31 October 2026';
+const PAGE_UPDATED = '2 December 2026';
+const PAGE_UPDATED_ISO = '2026-12-02';
 const CANONICAL = 'https://weoneaviation.in/commercial-pilot-license-salary';
 
-/* What moves pilot pay. Structural, and true without a figure attached. */
+/* Offer questions a candidate can verify directly with an employer. */
 const drivers = [
   {
     title: 'Rank',
-    detail: 'A captain is paid materially more than a first officer at the same airline. The gap is the single largest step in a pilot’s earnings, and reaching it depends on the airline’s command upgrade criteria, which sit on top of the DGCA minimum rather than replacing it.',
+    detail: 'First Officer and Captain are different roles with different responsibilities. No comparable public Indian pay scale by rank was verified; check the employer’s current written terms and upgrade criteria.',
   },
   {
     title: 'Hours flown',
-    detail: `A large part of Indian airline pilot pay is flying-hour linked rather than fixed, so it moves with the roster and with how much the airline is flying. It cannot move past the regulatory ceiling: ${FDTL.limits.map((l) => `${l.hours} hours in ${l.period}`).join(', ')}.`,
+    detail: 'Ask whether any compensation depends on flight time, duty or roster. DGCA flight-time limits are safety rules and do not show how much of a particular employer’s pay is variable.',
   },
   {
     title: 'Fleet',
-    detail: 'Wide-body operations generally pay more than narrow-body at the same carrier. Which fleet a pilot ends up on is the airline’s allocation, not the pilot’s choice, and it usually follows seniority.',
+    detail: 'Fleet assignment can affect qualifications and duties. The sources reviewed do not quantify a standard pay premium by aircraft type, so compare written terms for the actual role.',
   },
   {
     title: 'Employment type',
-    detail: 'Permanent, fixed-term and contract arrangements differ in what they pay and in what they include. Two pilots on the same aircraft can be on materially different terms.',
+    detail: 'Employment terms may differ by contract. Compare gross pay, variable components, allowances, benefits, deductions and training obligations in writing.',
   },
   {
     title: 'The hiring cycle',
-    detail: 'A licence does not carry a job. The gap between holding a CPL and being employed as a first officer varies with the hiring cycle, and in a slow cycle it is the largest single factor in what a new CPL holder earns, because the answer is nothing.',
+    detail: 'A licence does not guarantee a job. The time between licence issue and employment depends on vacancies and selection; no salary applies before a paid role begins.',
   },
 ];
 
 const peopleAlsoAsk = [
   {
     q: 'What is the salary of a commercial pilot in India?',
-    a: 'There is no published answer. Indian airlines do not publish pilot pay scales, pay is negotiated and varies by rank, fleet, seniority, contract type and roster, and no public document exists that a figure could be checked against. Any page giving you an exact monthly number for a named airline is quoting something it cannot show you. What is published is the ceiling on flying hours that the hour-linked part of the pay sits under.',
+    a: 'No comparable public national salary scale by rank and employer was verified for this page. Pay terms belong to the employer and contract; an unattributed monthly estimate is not a verified national figure.',
   },
   {
     q: 'How many hours can an airline pilot fly in a year in India?',
@@ -85,7 +80,7 @@ const peopleAlsoAsk = [
   },
   {
     q: 'Is there a pilot shortage in India?',
-    a: `Not at entry level. The Ministry of Civil Aviation's published position is: "${PILOT_SUPPLY.statement}" That distinction is the most useful thing on this page — it means a licence does not make you scarce, the first job is competitive, and the scarcity that commands a premium sits at command level.`,
+    a: `The Ministry of Civil Aviation's published position is: "${PILOT_SUPPLY.statement}" This is a statement about pilot availability, not a salary statistic. It does not establish a pay premium or guarantee a job at any career stage.`,
   },
   {
     q: 'How many commercial pilot licences does India issue each year?',
@@ -93,7 +88,7 @@ const peopleAlsoAsk = [
   },
   {
     q: 'Does a captain earn more than a first officer?',
-    a: 'Yes, and it is the largest step in the career. The qualification and the responsibility differ: a captain is pilot-in-command. What the gap is in rupees at any given airline is not published.',
+    a: 'Captain and First Officer are different roles, but no comparable public pay scale by rank was verified for this page. Check the actual airline offer rather than assuming a rupee difference.',
   },
   {
     q: 'What does it cost to become a commercial pilot in India?',
@@ -101,29 +96,29 @@ const peopleAlsoAsk = [
   },
   {
     q: 'Do pilots get paid during training?',
-    a: 'No. Training is a cost, not an income. A cadet programme changes who funds it and when it is repaid, not whether it is paid for. Treat any arrangement described as "earn while you train" as a question to ask in writing before signing.',
+    a: 'Pay during training depends on the specific programme and employer agreement. A student-funded flight-school course is not an employment offer; read any cadet or sponsored-programme terms in writing before assuming a stipend or salary.',
   },
 ];
 
 const faqs = [
-  { q: 'Why does this page not give a salary figure?', a: 'Because a prospective student cannot verify one. Indian airlines do not publish pilot pay scales. The numbers circulating online are copied between websites and have no primary source behind them, and this site does not print a figure it cannot show you the origin of. An honest blank is worth more than a confident guess.' },
+  { q: 'Why does this page not give a salary figure?', a: 'The public sources reviewed did not establish a comparable India-wide pilot pay scale by rank and employer. This page does not repeat estimates unless a primary source supports the amount, role and reference period.' },
   { q: 'What about the figures this page used to show?', a: 'They were removed on 15 September 2026. The page carried entry-level and captain monthly bands for India and per-country bands for the USA, Australia, the UAE and Singapore. None traced to a primary source, so all of them went.' },
-  { q: 'Is pilot pay fixed or variable?', a: `Substantially variable. A large part is linked to hours flown, which is why the regulatory ceiling matters: ${FDTL.limits.map((l) => `${l.hours} hours in ${l.period}`).join(', ')}, under the flight crew Flight Duty Time Limitations. A month with a light roster is a lighter month's pay.` },
+  { q: 'Is pilot pay fixed or variable?', a: 'The pay structure depends on the employer and contract. Ask which components are guaranteed and which, if any, depend on flying, duty or roster. Flight-time limits are safety rules; they do not establish a salary.' },
   { q: 'What is the minimum weekly rest a pilot gets?', a: `${FDTL.weeklyRest} This was raised from 36 hours in the revision DGCA notified on 8 January 2024, which also redefined night as 0000 to 0600, cut night landings from a maximum of six to two, and capped night flight time at 8 hours. Operators had to comply by 1 June 2024.` },
   { q: 'Does We One Aviation guarantee a salary or a job?', a: ACADEMY.scope },
   { q: 'What should I plan against instead?', a: `The cost, which is partly published, and the requirements, which are entirely published: ${CPL_HOURS.total} hours of flying, ${DGCA_PAPERS.length} written papers at ${EXAM_RULES.theory.passMark}% each, a Class 1 medical, RTR (A), and a minimum age of ${LICENCES.find((l) => l.code === 'CPL').minAge} for the licence. Those are the numbers worth building a plan on.` },
-  { q: 'Do overseas airlines pay more?', a: 'Commonly stated, and plausible given currency and tax differences, but we have no published pay scale to show you for any of them either. A comparison also has to account for the cost of living, the tax regime, the contract type, and the licence conversion needed to fly there at all — which is why a monthly figure alone would mislead even if it were sourced.' },
+  { q: 'Do overseas airlines pay more?', a: 'There is no like-for-like comparison in the sources reviewed for this page. Compare dated offers in the same currency and pay basis, and account for tax, benefits, living costs, licensing and work eligibility.' },
 ];
 
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Pilot Salary in India: What Is Published and What Is Not',
-  description: 'Indian airlines do not publish pilot pay scales. What the government publishes: no shortage of pilots but a shortage of commanders, and a ceiling of 1,000 flying hours a year under the flight crew FDTL.',
+  headline: 'Commercial Pilot Salary in India: Public Evidence and Offer Factors',
+  description: 'What public sources establish about commercial pilot salary evidence in India, why no verified rank-based range is listed, and what to check in an airline offer.',
   inLanguage: 'en-IN',
-  dateModified: LAST_UPDATED_ISO,
+  dateModified: PAGE_UPDATED_ISO,
   articleSection: 'Pilot career',
-  keywords: 'pilot salary, pilot salary in india, airline pilot salary, pilot monthly salary, pilot monthly income, airline captain salary, aviation salary, commercial pilot license salary, cpl salary in india',
+  keywords: 'commercial pilot salary, commercial pilot salary in India, airline pilot pay, pilot offer terms',
   mainEntityOfPage: { '@type': 'WebPage', '@id': CANONICAL },
   image: { '@type': 'ImageObject', url: 'https://weoneaviation.in/Logo.webp' },
   author: { '@type': 'Organization', name: ACADEMY.name, url: ACADEMY.url },
@@ -138,8 +133,8 @@ const A = 'text-av-blue font-semibold hover:text-av-orange transition-colors';
 export default function CPLSalaryPage() {
   return (
     <Layout
-      title="Pilot Salary in India: What Is Published, and What Is Not (2026)"
-      description="No Indian airline publishes a pilot pay scale. What the government does publish: there is no shortage of pilots but there is a shortage of commanders, and flying is capped at 1,000 hours a year."
+      title="Commercial Pilot Salary in India: Evidence | We One"
+      description="What public sources show about commercial pilot salary in India, why no verified rank-based range is listed, and what to check in an airline offer."
     >
       <StructuredData data={[articleSchema, generateFAQSchema(faqs)]} />
 
@@ -147,11 +142,11 @@ export default function CPLSalaryPage() {
         <div className="max-w-4xl mx-auto text-center">
           <p className="section-tag justify-center">Pilot pay, honestly</p>
           <h1 className="font-montserrat text-3xl md:text-5xl font-black text-white leading-tight">
-            Pilot Salary in India
+            Commercial Pilot Salary in India
           </h1>
           <p className="text-white/70 text-sm mt-4 max-w-2xl mx-auto">
-            Nobody publishes a pilot pay scale in India. Here is what is actually published instead &mdash; and why it
-            tells you more than the numbers you have been reading.
+            No comparable public India-wide salary scale by rank and employer was verified for this page. Here is
+            what candidates can check instead, and what to confirm in a real offer.
           </p>
         </div>
       </header>
@@ -163,25 +158,25 @@ export default function CPLSalaryPage() {
               <Breadcrumb />
 
               <p className="text-xs text-gray-500 mb-5">
-                Flight duty limits read on {LAST_UPDATED} against the current CAR and the DGCA notification behind its
+                Page updated {PAGE_UPDATED}. Flight duty limits read on {LAST_UPDATED} against the current CAR and the DGCA notification behind its
                 latest revision. <a href="#sources" className={A}>Sources below</a>.
               </p>
 
               <QuickAnswer
                 question="What does a commercial pilot earn in India?"
-                answer={`There is no published answer, and any page that gives you one to the lakh is quoting something it cannot show you. Indian airlines do not publish pilot pay scales; pay is negotiated and varies by rank, fleet, seniority, contract type and roster. What IS published is the regulation that governs the hour-linked part of it: under ${FDTL.citation}, a pilot may fly at most ${FDTL.limits[3].hours} hours in a year, ${FDTL.limits[1].hours} in 28 days and ${FDTL.limits[0].hours} in 7 days, with ${FDTL.weeklyRest.charAt(0).toLowerCase()}${FDTL.weeklyRest.slice(1, FDTL.weeklyRest.indexOf('(') - 1)}. Plan against the cost, which is partly published, rather than the income, which is not.`}
+                answer="No comparable public India-wide salary scale by rank and employer was verified for this page. A salary depends on the employer's written terms; flight-time rules are safety limits, not a way to calculate pay. Plan using verifiable costs and treat future income as unknown until an employer makes an offer."
               />
 
               <SummaryBox
                 title="What can and cannot be shown"
                 items={[
-                  'Cannot be shown: any airline pilot pay scale in India. None is published.',
+                  'Cannot be shown: a comparable India-wide pilot pay scale by rank and employer from the sources reviewed.',
                   `Can be shown: flying is capped at ${FDTL.limits[3].hours} hours in 365 days, ${FDTL.limits[2].hours} in 90, ${FDTL.limits[1].hours} in 28 and ${FDTL.limits[0].hours} in 7`,
                   'Can be shown: minimum weekly rest of 48 continuous hours including two local nights',
                   `Can be shown: the cost side — ${CPL_COST.benchmark.school} publishes ${CPL_COST.benchmark.feeLabel}, and DGCA charges ${inr(PARIKSHA.fees.regularPerPaper)} a paper`,
                   `Can be shown: the government's position is "${PILOT_SUPPLY.statement}"`,
                   `Can be shown: ${PILOT_SUPPLY.cplIssuedTotal.toLocaleString('en-IN')} Commercial Pilot Licences issued over the five-year period to July 2024`,
-                  'True without a figure: a captain earns materially more than a first officer',
+                  'Cannot be shown: a verified national salary difference between First Officers and Captains',
                   'True without a figure: a licence is not a job, and the wait varies with the hiring cycle',
                 ]}
               />
@@ -193,22 +188,24 @@ export default function CPLSalaryPage() {
                 of them could be traced to a primary source.
               </p>
               <p className={P}>
-                That is not an accident of this page. Indian airlines do not publish pilot pay scales at all. Pay is set in
-                individual contracts, it differs by rank, fleet, seniority, employment type and roster, and there is no
-                public document a prospective student could check a figure against. The numbers that circulate online
-                originate in each other: one site quotes a range, the next quotes the first, and after a few iterations
-                everyone is citing everyone and nobody is citing anything.
+                Individual employers set their own terms, and a specific contract or vacancy can provide information for
+                that role. The sources reviewed for this page did not provide a comparable national scale by rank,
+                experience and employer. An unsourced online range cannot fill that gap.
               </p>
               <p className={P}>
                 We are also the wrong people to tell you what you will earn. {ACADEMY.scope} Any earnings figure from us
                 would be a claim about someone else&rsquo;s payroll.
               </p>
+              <p className={P}>
+                For published benchmarks beyond India, see our{' '}
+                <Link href="/pilot-salary" className={A}>worldwide pilot salary comparison</Link>.
+                It keeps country-specific sources and their measurement limits separate from this India guide.
+              </p>
 
               <h2 id="ceiling" className={H2}>What is published: the ceiling on flying</h2>
               <p className={P}>
-                Here is the useful part, and the part no other salary page will tell you. A large share of an Indian airline
-                pilot&rsquo;s pay is linked to hours flown rather than fixed &mdash; which means the hour-linked component has
-                a hard ceiling set by regulation, and that ceiling is public. Under {FDTL.citation}, applicable to{' '}
+                DGCA publishes flight-time limits for safety. Those limits do not establish an airline&rsquo;s pay structure
+                or the share of compensation, if any, linked to flight time. Under {FDTL.citation}, applicable to{' '}
                 {FDTL.appliesTo}:
               </p>
               <div className="overflow-x-auto mb-6">
@@ -233,12 +230,12 @@ export default function CPLSalaryPage() {
               </div>
               <p className={P}>
                 Read that {FDTL.limits[3].hours}-hour annual figure carefully. It is a <em>ceiling</em> imposed for fatigue
-                reasons, not a target and not a typical year. Most pilots fly below it. But it does put a firm upper bound
-                on the variable half of the pay, which is more than any quoted salary range can honestly claim to do.
+                reasons, not a target and not a typical year. These limits do not predict a pilot&rsquo;s roster, salary or
+                take-home pay.
               </p>
               <p className={P}>{FDTL.weeklyRest}</p>
 
-              <h2 id="rev-2024" className={H2}>What changed in January 2024, and why it matters to pay</h2>
+              <h2 id="rev-2024" className={H2}>What changed in the January 2024 flight-time rules?</h2>
               <p className={P}>
                 The current limits come from a revision DGCA notified on 8 January 2024, with operators required to comply
                 by 1 June 2024. It tightened the rules in five ways:
@@ -251,26 +248,21 @@ export default function CPLSalaryPage() {
                 ))}
               </ul>
               <p className={P}>
-                Rest rules are a pay story as much as a safety one: a rule that increases mandatory rest reduces how much
-                any one pilot can be rostered, which is exactly the point of it. If you are reading salary figures written
-                before June 2024, they describe a rostering regime that no longer applies.
+                These provisions are fatigue-management rules. They do not establish pay rates or show how an employer
+                adjusts compensation when a roster changes.
               </p>
 
-              <h2 id="supply" className={H2}>The sentence that explains the whole pay structure</h2>
+              <h2 id="supply" className={H2}>What do the government&rsquo;s pilot-supply figures establish?</h2>
               <p className={P}>
-                Here is something the government has said in writing and almost no page about pilot pay quotes. Asked in
-                Parliament whether India has a pilot shortage, the Ministry of Civil Aviation answered:
+                Asked in Parliament about pilot availability, the Ministry of Civil Aviation answered:
               </p>
               <blockquote className="border-l-4 border-av-orange bg-gray-50 rounded-r-xl p-5 mb-4">
                 <p className="text-av-blue text-sm leading-relaxed font-semibold">&ldquo;{PILOT_SUPPLY.statement}&rdquo;</p>
                 <p className="text-gray-500 text-xs mt-2">&mdash; {PILOT_SUPPLY.statementSource}</p>
               </blockquote>
               <p className={P}>
-                Read that twice, because it answers both halves of the question you are really asking. There is no shortage of
-                pilots &mdash; so a licence does not make you scarce, and the first job is competitive. There <em>is</em> a
-                shortage of commanders &mdash; so scarcity, and therefore the money, sits at command level rather than at entry
-                level. That is precisely why the step from first officer to captain is the largest one in the career, and it is
-                a structural fact rather than an opinion about salaries.
+                This statement concerns pilot availability, not salary or the relative pay of different ranks. It does not
+                quantify a shortage by employer, establish a pay premium, or guarantee a job. Use it as supply context only.
               </p>
               <p className={P}>
                 The supply side, from the same release: the number of Commercial Pilot Licences DGCA issued each year.
@@ -304,16 +296,15 @@ export default function CPLSalaryPage() {
                 {PILOT_SUPPLY.growthNote} {PILOT_SUPPLY.whatItMeans}
               </p>
               <p className={P}>
-                So the useful planning question is not &ldquo;what will I earn&rdquo; but &ldquo;how long until I am a
-                commander, and what does that depend on&rdquo; &mdash; which is the subject of{' '}
-                <Link href="/blogs/how-pilots-build-hours" className={A}>how pilots build hours after a CPL</Link>. It depends on the airline&rsquo;s own upgrade criteria, on
-                hours, and on which fleet you are allocated &mdash; none of which the licence itself decides.
+                The licence itself does not establish a job, promotion date or income. For post-CPL options, see{' '}
+                <Link href="/blogs/how-pilots-build-hours" className={A}>how pilots build hours after a CPL</Link>; verify
+                each employer&rsquo;s selection and upgrade criteria separately.
               </p>
 
-              <h2 id="drivers" className={H2}>What actually moves a pilot&rsquo;s pay</h2>
+              <h2 id="drivers" className={H2}>What should you verify in a pilot job offer?</h2>
               <p className={P}>
-                None of this needs a rupee figure attached to be useful. These are the variables, and they are worth
-                understanding before you sign anything.
+                These details can differ between written offers. Confirm each item with the employer instead of assuming
+                a standard pay structure.
               </p>
               <div className="space-y-4 mb-6">
                 {drivers.map((d) => (

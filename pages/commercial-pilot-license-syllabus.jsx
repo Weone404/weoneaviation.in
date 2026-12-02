@@ -435,10 +435,11 @@ export default function CPLSyllabusPage() {
 
                         <ScrollReveal delay={500}>
                             <div className="border border-gray-200 rounded-2xl p-6">
-                                <h4 className="font-montserrat font-bold text-av-blue mb-3 text-sm">Before you can sit a paper</h4>
+                                <h4 className="font-montserrat font-bold text-av-blue mb-3 text-sm">Related DGCA resources</h4>
                                 <ul className="space-y-2 text-sm">
                                     <li><Link href="/dgca-computer-number" className={A}>Get a computer number</Link></li>
                                     <li><Link href="/dgca-pariksha" className={A}>Book on Pariksha</Link></li>
+                                    <li><Link href="/commercial-pilot-license-eligibility" className={A}>CPL eligibility and licensing sequence</Link></li>
                                     <li><Link href="/dgca-class-2-class-1-medical" className={A}>Medical — for the licence, not the paper</Link></li>
                                     <li><Link href="/egca-login" className={A}>eGCA, for the licence itself</Link></li>
                                 </ul>

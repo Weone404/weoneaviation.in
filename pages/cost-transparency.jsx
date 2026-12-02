@@ -317,6 +317,7 @@ export default function CostTransparency() {
                                 <h4 className="font-montserrat font-bold text-av-blue mb-3 text-sm">Related</h4>
                                 <ul className="space-y-2 text-sm">
                                     <li><Link href="/commercial-pilot-license-eligibility" className={A}>CPL eligibility</Link></li>
+                                    <li><Link href="/commercial-pilot-license" className={A}>CPL pathway and ground-course scope</Link></li>
                                     <li><Link href="/your-guide-on-how-to-become-a-pilot-in-india" className={A}>The full route</Link></li>
                                     <li><Link href="/dgca-computer-number" className={A}>Exam booking and fees</Link></li>
                                     <li><Link href="/dgca-class-2-class-1-medical" className={A}>The medical</Link></li>
