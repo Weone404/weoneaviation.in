@@ -142,6 +142,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-KC7CGFHV');`,
         }}
       />
+      {/* GA4 (G-264V00ME9M) loaded directly: the GTM container above has no GA4 tag, so GA4 and the CRM saw no visits */}
+      <Script
+        id="ga4-src"
+        src="https://www.googletagmanager.com/gtag/js?id=G-264V00ME9M"
+        strategy="afterInteractive"
+      />
+      <Script
+        id="ga4-init"
+        strategy="afterInteractive"
+        dangerouslySetInnerHTML={{
+          __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-264V00ME9M');`,
+        }}
+      />
 
       <Component {...pageProps} />
     </>
