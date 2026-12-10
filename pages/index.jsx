@@ -174,7 +174,7 @@ export default function Home() {
           {/* The page's single <h1>. HeroSlider is passed asH1={false} above so
               its heading renders as <h2>, leaving exactly one <h1> per route. */}
           <h1 className="text-white font-bold text-xl px-4">
-            Pilot Training in India
+            Pilot Training Guidance and DGCA Ground Classes
           </h1>
 
           {/* Direct answer. Written to stand alone if extracted. */}
@@ -569,9 +569,10 @@ export default function Home() {
               The academy’s physical classroom is in Dwarka, Delhi; students outside Delhi can join online batches.
               Flight training is arranged through partner flying schools at their selected locations. Start with the{' '}
               <Link href="/pilot-training-in-india" className="text-av-blue font-semibold hover:underline">India pilot-training pathway</Link>,
-              then review the <Link href="/pilot-training-in-delhi" className="text-av-blue font-semibold hover:underline">Delhi training context</Link>,
-              <Link href="/pilot-training-in-dwarka" className="ml-1 text-av-blue font-semibold hover:underline">Dwarka classroom details</Link>,
-              and <Link href="/dgca-ground-classes" className="ml-1 text-av-blue font-semibold hover:underline">DGCA ground classes</Link>.
+              then review the <Link href="/pilot-training-in-delhi" className="text-av-blue font-semibold hover:underline">Delhi training context</Link>, the{' '}
+              <Link href="/pilot-training-in-dwarka" className="text-av-blue font-semibold hover:underline">Dwarka classroom details</Link>,{' '}
+              <Link href="/dgca-ground-classes" className="text-av-blue font-semibold hover:underline">DGCA ground classes</Link>, and the{' '}
+              <Link href="/how-to-become-a-pilot-after-12th" className="text-av-blue font-semibold hover:underline">step-by-step guide for students after Class 12</Link>.
             </p>
           </div>
         </section>

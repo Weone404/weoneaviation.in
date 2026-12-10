@@ -164,7 +164,7 @@ export default function OnlineDgcaGroundClasses() {
                 ]}
               />
 
-              <h2 id="already-online" className={H2}>Most of this was already online</h2>
+              <h2 id="already-online" className={H2}>Which DGCA process steps are already online?</h2>
               <p className={P}>
                 This is the part that reframes the question. The DGCA examination process does not have a classroom in it
                 anywhere &mdash; it has a portal, a computer number and a computer-based test. Studying online is not a
@@ -179,7 +179,7 @@ export default function OnlineDgcaGroundClasses() {
                 ))}
               </div>
 
-              <h2 id="not-online" className={H2}>What cannot be done remotely &mdash; by anyone</h2>
+              <h2 id="not-online" className={H2}>Which pilot-training steps cannot be done remotely?</h2>
               <p className={P}>
                 Worth stating plainly, because it is the honest limit of any ground school and not a limitation of online
                 study specifically. A classroom in Delhi cannot do these either.
@@ -192,7 +192,7 @@ export default function OnlineDgcaGroundClasses() {
                 ))}
               </ul>
 
-              <h2 id="honest" className={H2}>Three things to hold any online provider to</h2>
+              <h2 id="honest" className={H2}>What should students verify with any online provider?</h2>
               <ul className="space-y-2 mb-6">
                 {honest.map((h) => (
                   <li key={h.slice(0, 30)} className="flex gap-2 items-start text-sm text-gray-600">
@@ -205,7 +205,7 @@ export default function OnlineDgcaGroundClasses() {
                 <Link href="/how-to-choose-an-aviation-academy" className={A}>our page on checking an academy</Link>.
               </p>
 
-              <h2 id="what-to-study" className={H2}>What you will actually be studying</h2>
+              <h2 id="what-to-study" className={H2}>Which DGCA papers are covered in the published syllabus?</h2>
               <p className={P}>
                 The {DGCA_PAPERS.length} papers: {papersSummary()}. {RTR.note} Each carries its own{' '}
                 {EXAM_RULES.theory.passMark}% threshold rather than an aggregate, so a strong paper does not carry a weak one,

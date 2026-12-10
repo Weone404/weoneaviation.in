@@ -180,7 +180,7 @@ export default function PilotTrainingInDwarka() {
                 ]}
               />
 
-              <h2 id="in-delhi" className={H2}>Three DGCA institutions already in your city</h2>
+              <h2 id="in-delhi" className={H2}>Which DGCA institutions can Delhi students access?</h2>
               <p className={P}>
                 This is the part that actually matters about training from Delhi, and no competing page mentions it. Much of the
                 machinery a student has to deal with is not in some other state — it is a metro ride away.
@@ -200,7 +200,7 @@ export default function PilotTrainingInDwarka() {
                 exception, and they are the reason a flying school sits outside the city.
               </p>
 
-              <h2 id="what-we-teach" className={H2}>What is actually taught here</h2>
+              <h2 id="what-we-teach" className={H2}>Which DGCA written papers are covered?</h2>
               <p className={P}>
                 The {DGCA_PAPERS.length} DGCA written papers: {papersSummary()}. {RTR.note} Each paper carries its own{' '}
                 {EXAM_RULES.theory.passMark}% threshold rather than an aggregate, so a strong paper does not carry a weak one.
@@ -219,7 +219,7 @@ export default function PilotTrainingInDwarka() {
                 <Link href="/rtr-a" className={A}>{RTR.name}</Link>.
               </p>
 
-              <h2 id="order" className={H2}>The order to do things in, from Delhi</h2>
+              <h2 id="order" className={H2}>What is the sequence of pilot-training steps from Delhi?</h2>
               <ol className="space-y-3 mb-6">
                 {[
                   `Confirm the education gate. ${EDUCATION.requirement}. If you did not take both subjects, the bridge route adds time and belongs at the front of your plan.`,

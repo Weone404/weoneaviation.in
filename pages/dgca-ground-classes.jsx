@@ -67,7 +67,7 @@ export default function DGCAGroundClasses() {
 
             <div className="mx-auto max-w-5xl space-y-12 px-4 py-12">
                 <section>
-                    <h2 className="mb-4 font-montserrat text-2xl font-bold text-av-blue">Written-paper preparation</h2>
+                    <h2 className="mb-4 font-montserrat text-2xl font-bold text-av-blue">What does DGCA ground-paper preparation cover?</h2>
                     <p className={paragraphClass}>
                         DGCA sets the examinations and licensing requirements. The academy’s role is ground-subject teaching and preparation; passing an examination or receiving a licence is not guaranteed by enrolling in classes.
                     </p>
@@ -80,13 +80,15 @@ export default function DGCAGroundClasses() {
                         {RTR.name} is prepared separately from the five written papers and is examined under its own rules.
                     </p>
                     <p className={paragraphClass}>
+                        Review DGCA&apos;s published subjects and named study material in the{' '}
+                        <Link href="/commercial-pilot-license-syllabus" className={linkClass}>DGCA syllabus and study-material guide</Link>.
                         For the full licence route, eligibility and regulatory stages, read the{' '}
                         <Link href="/commercial-pilot-license" className={linkClass}>CPL pathway guide</Link>.
                     </p>
                 </section>
 
                 <section className="rounded-2xl bg-gray-50 p-6 md:p-8">
-                    <h2 className="mb-4 font-montserrat text-2xl font-bold text-av-blue">Classroom and online access</h2>
+                    <h2 className="mb-4 font-montserrat text-2xl font-bold text-av-blue">How are classroom and online options described?</h2>
                     <p className={paragraphClass}>
                         Classroom batches are held at {ACADEMY.streetAddress}, {ACADEMY.addressLocality}, {ACADEMY.addressRegion} {ACADEMY.postalCode}. Students outside Delhi can join online batches. The academy’s only verified physical classroom is this Dwarka location.
                     </p>

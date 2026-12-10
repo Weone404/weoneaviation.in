@@ -39,9 +39,9 @@ function getSitemapXml() {
         return fs.readFileSync(sitemapPath, 'utf8');
     }
 
-    return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-</urlset>`;
+    throw new Error(
+        'Sitemap XML is unavailable. Generate .generated-sitemap.xml before serving /sitemap.xml.',
+    );
 }
 
 export default function SitemapXML() {
